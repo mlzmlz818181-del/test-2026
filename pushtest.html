@@ -1,0 +1,13 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="font:18px system-ui;padding:16px">
+<h3>History test (no widget)</h3>
+<p id="out">step 0</p>
+<button onclick="add()" style="font-size:20px;padding:10px 16px">Add step</button>
+<pre id="log" style="font-size:13px"></pre>
+<script>
+var n=0,t0=new Date();
+function show(m){var l=document.getElementById('log');l.textContent=new Date().toTimeString().slice(0,8)+' '+m+'\n'+l.textContent;}
+function add(){n++;history.pushState({n:n},'');document.getElementById('out').textContent='step '+n;show('added step '+n);}
+addEventListener('popstate',function(e){var s=e.state?e.state.n:0;document.getElementById('out').textContent='step '+s;show('popstate -> step '+s);});
+show('page loaded '+t0.toTimeString().slice(0,8)+'.'+t0.getMilliseconds()+' ['+((performance.getEntriesByType('navigation')[0]||{}).type)+']');
+</script>
